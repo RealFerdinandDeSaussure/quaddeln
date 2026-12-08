@@ -1,0 +1,17 @@
+[Unit]
+Description=Remote access facilitation for a RustDesk client
+
+[Container]
+Name=RustDesk Server
+Image=docker.io/rustdesk/rustdesk-server:1
+Exec=hbbs
+PublishPort=21115:21115/tcp
+PublishPort=21116:21116
+PublishPort=21118:21118/tcp
+Volume=%h/rustdesk-server/data:/root
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

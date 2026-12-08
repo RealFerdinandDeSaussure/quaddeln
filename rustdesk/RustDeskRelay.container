@@ -1,0 +1,16 @@
+[Unit]
+Description=Remote access facilitation for a RustDesk client
+
+[Container]
+Name=RustDesk relay server
+Image=docker.io/rustdesk/rustdesk-server:1
+Exec=hbbr
+PublishPort=21117:21117/tcp
+PublishPort=21119:21119/tcp
+Volume=%h/rustdesk-server/data:/root
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
