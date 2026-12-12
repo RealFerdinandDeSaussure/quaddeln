@@ -6,7 +6,8 @@ ContainerName=rustdesk-signaling
 Image=docker.io/rustdesk/rustdesk-server:1
 Exec=hbbs
 PublishPort=21115:21115/tcp
-PublishPort=21116:21116
+PublishPort=21116:21116/tcp
+PublishPort=21116:21116/udp
 # PublishPort=21118:21118/tcp # WebClient support
 Volume=%h/rustdesk-server/data:/root
 
